@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kas Kelas RPL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>KasKu</h2>
+        <span class="subtitle">Kelas RPL</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <span class="icon">Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="anggota">
+          <span class="icon">Anggota</span>
+        </a>
+        <a href="#" class="nav-item" data-page="transaksi">
+          <span class="icon">Transaksi</span>
+        </a>
+        <a href="#" class="nav-item" data-page="riwayat">
+          <span class="icon">Riwayat</span>
+        </a>
+      </nav>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span id="current-date"></span>
+        </div>
+      </header>
+
+      <div class="page" id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card stat-saldo">
+            <div class="stat-label">Saldo Kas</div>
+            <div class="stat-value" id="total-saldo">Rp 0</div>
+          </div>
+          <div class="stat-card stat-masuk">
+            <div class="stat-label">Total Pemasukan</div>
+            <div class="stat-value" id="total-masuk">Rp 0</div>
+          </div>
+          <div class="stat-card stat-keluar">
+            <div class="stat-label">Total Pengeluaran</div>
+            <div class="stat-value" id="total-keluar">Rp 0</div>
+          </div>
+          <div class="stat-card stat-anggota">
+            <div class="stat-label">Jumlah Anggota</div>
+            <div class="stat-value" id="total-anggota">0</div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3>Transaksi Terakhir</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Tanggal</th><th>Keterangan</th><th>Jumlah</th></tr>
+                </thead>
+                <tbody id="recent-transactions"></tbody>
+              </table>
+              <p class="empty-msg" id="empty-dashboard">Belum ada transaksi</p>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Saldo per Anggota</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nama</th><th>Sudah Bayar</th><th>Tagihan</th><th>Sisa</th></tr>
+                </thead>
+                <tbody id="member-balance"></tbody>
+              </table>
+              <p class="empty-msg" id="empty-balance">Belum ada data anggota</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page hidden" id="page-anggota">
+        <div class="card">
+          <h3>Tambah Anggota</h3>
+          <form id="form-anggota" class="form-inline">
+            <input type="text" id="input-nama" placeholder="Nama lengkap" required>
+            <input type="text" id="input-nis" placeholder="NIS" required>
+            <input type="number" id="input-tagihan" placeholder="Tagihan kas/bulan (Rp)" min="0" required>
+            <button type="submit" class="btn btn-primary">Tambah</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Daftar Anggota</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>No</th><th>Nama</th><th>NIS</th><th>Tagihan/Bulan</th><th>Total Bayar</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="list-anggota"></tbody>
+            </table>
+            <p class="empty-msg" id="empty-anggota">Belum ada anggota terdaftar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page hidden" id="page-transaksi">
+        <div class="card">
+          <h3>Catat Transaksi</h3>
+          <form id="form-transaksi">
+            <div class="form-row">
+              <select id="input-jenis" required>
+                <option value="">-- Jenis --</option>
+                <option value="masuk">Pemasukan (Setoran Kas)</option>
+                <option value="keluar">Pengeluaran (Pengeluaran Kas)</option>
+              </select>
+              <input type="date" id="input-tanggal" required>
+            </div>
+            <div class="form-row">
+              <select id="input-anggota-ref" class="hidden" required>
+                <option value="">-- Pilih Anggota --</option>
+              </select>
+              <input type="text" id="input-keterangan" placeholder="Keterangan" required>
+              <input type="number" id="input-jumlah" placeholder="Jumlah (Rp)" min="1" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="page hidden" id="page-riwayat">
+        <div class="card">
+          <h3>Filter Riwayat</h3>
+          <div class="form-row">
+            <select id="filter-jenis">
+              <option value="semua">Semua</option>
+              <option value="masuk">Pemasukan</option>
+              <option value="keluar">Pengeluaran</option>
+            </select>
+            <input type="month" id="filter-bulan">
+            <button class="btn btn-secondary" id="btn-filter">Filter</button>
+            <button class="btn btn-danger" id="btn-reset-filter">Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Riwayat Transaksi</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>No</th><th>Tanggal</th><th>Jenis</th><th>Anggota</th><th>Keterangan</th><th>Jumlah</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="list-riwayat"></tbody>
+            </table>
+            <p class="empty-msg" id="empty-riwayat">Belum ada transaksi</p>
+          </div>
+          <div class="export-area">
+            <button class="btn btn-secondary" id="btn-export-csv">Export CSV</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="modal-edit-transaksi">
+    <div class="modal-content">
+      <h3>Edit Transaksi</h3>
+      <form id="form-edit-transaksi">
+        <input type="hidden" id="edit-id">
+        <div class="form-row">
+          <select id="edit-jenis" required>
+            <option value="masuk">Pemasukan</option>
+            <option value="keluar">Pengeluaran</option>
+          </select>
+          <input type="date" id="edit-tanggal" required>
+        </div>
+        <div class="form-row">
+          <select id="edit-anggota-ref"></select>
+          <input type="text" id="edit-keterangan" placeholder="Keterangan" required>
+          <input type="number" id="edit-jumlah" placeholder="Jumlah (Rp)" min="1" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Update</button>
+          <button type="button" class="btn btn-secondary" id="btn-batal-edit">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
